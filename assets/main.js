@@ -197,7 +197,7 @@ function removeCategory(name) {
 }
 
 function addCategory() {
-  var name = categoryTextEl.value.trim();
+  var name = categoryTextEl.value.trim().substring(0, 100);
   if (!name) return;
   if (categories.indexOf(name) > -1) {
     alert("A list with that name already exists.");
@@ -526,8 +526,9 @@ function onSpinComplete() {
 // --- Choice management ---
 
 function addOption() {
-  var val = nameInputEl.value.trim();
+  var val = nameInputEl.value.trim().substring(0, 100);
   if (!val) return;
+  if (choices.length >= 200) return;
 
   choices.push(val);
   nameInputEl.value = "";

@@ -3,6 +3,7 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; font-src https://fonts.gstatic.com; img-src 'self'; script-src 'self';">
         <title>Eclectic Roulette</title>
         <link rel="icon" type="image/png" href="assets/favicon.png" />
         <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -39,7 +40,7 @@
                 <div id="category_new_input" class="card">
                     <h3>Create a New List</h3>
                     <p class="hint-text" style="margin-top:0">Give your list a name (e.g. "Lunch spots", "Movie night")</p>
-                    <input type="text" id="category_new_text" placeholder="Enter list name..." />
+                    <input type="text" id="category_new_text" placeholder="Enter list name..." maxlength="100" />
                     <div class="form-actions">
                         <button id="category_new_button" class="btn btn-primary">Create</button>
                         <button id="category_new_cancel" class="btn btn-ghost">Cancel</button>
@@ -90,7 +91,7 @@
                         Type a choice below and press <strong>Add</strong> or <strong>Enter</strong>. Add at least one to see the wheel.
                     </p>
                     <div class="input-group">
-                        <input type="text" id="name" placeholder="Add a choice...">
+                        <input type="text" id="name" placeholder="Add a choice..." maxlength="100">
                         <button id="add_btn" class="btn btn-primary btn-small">Add</button>
                     </div>
                     <div id="choices"></div>
