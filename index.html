@@ -1,107 +1,134 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
     <head>
         <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Eclectic Roulette</title>
-
-        <!--[if IE]>
-            <script type="text/javascript" src="assets/excanvas.js"></script>
-        <![endif]-->
         <link rel="icon" type="image/png" href="assets/icon.png" />
-
-        <link href="https://fonts.googleapis.com/css?family=Lato" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
         <link href="assets/main.css" rel="stylesheet" />
     </head>
     <body>
         <div id="header">
-            <div id="header_title" class="centered">
-                <h1 class="white text_center">
-                    Eclectic
-                    <span class="weighted">
-                        Roulette
-                    </span>
-                </h1>
+            <button id="theme_toggle" aria-label="Toggle theme"></button>
+            <div id="header_inner">
+                <div id="header_title">
+                    <div class="logo-icon">R</div>
+                    <div>
+                        <span class="title-light">Eclectic</span>
+                        <span class="title-bold">Roulette</span>
+                    </div>
+                </div>
+                <p class="header-subtitle">Spin the wheel, make a choice</p>
             </div>
         </div>
 
         <div class="container">
             <div id="category_page">
+                <p id="category_empty_hint" class="hint-text">
+                    No lists yet. Create one to get started!
+                </p>
+
+                <div id="category_actions">
+                    <button id="category_new_toggler" title="Create a new list of choices to spin for">
+                        <span class="btn-icon">+</span> New List
+                    </button>
+                    <button id="category_clear_button" title="Delete all lists and their data">Clear All</button>
+                </div>
+
+                <div id="category_new_input" class="card">
+                    <h3>Create a New List</h3>
+                    <p class="hint-text" style="margin-top:0">Give your list a name (e.g. "Lunch spots", "Movie night")</p>
+                    <input type="text" id="category_new_text" placeholder="Enter list name..." />
+                    <div class="form-actions">
+                        <button id="category_new_button" class="btn btn-primary">Create</button>
+                        <button id="category_new_cancel" class="btn btn-ghost">Cancel</button>
+                    </div>
+                </div>
+
                 <ul id="category_list"></ul>
-                <div id="category_new_block">
-                    <button id="category_new_toggler">Add New List</button>
-                    <div id="category_new_input">
-                        <div class="text white">
-                            Add New List
+
+                <div id="site_info" class="card">
+                    <h2>How It Works</h2>
+                    <div class="steps">
+                        <div class="step">
+                            <div class="step-number">1</div>
+                            <p>Create a new list by tapping <strong>"+ New List"</strong> above</p>
                         </div>
-                        <input type="text" id="category_new_text" />
-                        <div class="button">
-                            <button id="category_new_button">Save</button>
-                            <button id="category_new_cancel">Cancel</button>
+                        <div class="step">
+                            <div class="step-number">2</div>
+                            <p>Click on your list to open it, then type in your choices</p>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">3</div>
+                            <p>Drag or swipe the wheel to spin &mdash; the wheel picks a random result!</p>
                         </div>
                     </div>
                 </div>
-                <div id="category_clear">
-                    <button id="category_clear_button">Clear List</button>
-                </div>
-                <div class="clear"></div>
-                <div id="site_info">
-                    <h1>How To Use</h1>
-                    <ul>
-                        <li>
-                            If list is empty, add a new list by simply clicking / tapping "Add New List" button.
-                        </li>
-                        <li>
-                            Click on a list, it will bring you to the roullete page.
-                        </li>
-                        <li>
-                            On roullete page, add choices at the box, thus spin the roullete by dragging / swiping the created roullete.
-                        </li>
-                        <li>
-                            Roullete will be drawn if number of choices is more than 0 (zero).
-                        </li>
-                    </ul>
-                </div>
             </div>
-            <div class="clear"></div>
 
             <div id="roulette_page">
-                <div id="information_panel">
-                    <h1>Choices List</h1>
-                    <div id="action_panel" class="hidden">
-                        <input type="button" value="Reset" onclick="reset();" class="btn_option btn_reset" />
+                <div id="canvas_panel">
+                    <div id="canvas_glow"></div>
+                    <canvas id="wheelcanvas" width="500" height="500"></canvas>
+                    <div id="spin_hint">Drag up or down to spin</div>
+                    <div id="wheel_empty_hint" class="card empty-wheel-hint">
+                        <div class="empty-wheel-icon">&#127922;</div>
+                        <p>Your wheel is empty</p>
+                        <p class="hint-text" style="margin:0">Add some choices on the right to build your wheel, then drag it to spin!</p>
                     </div>
-                    <div class="clear"></div>
-                    <div class="options">
-                        <input type="text" id="name" class="pull_left add_option">
-                        <input type="button" value="Add New Choice" onclick="add_option();" class="btn_option btn_add" />
-                    </div>
-                    <div class="clear"></div>
-                    <div id="choices" class="mt20"></div>
                 </div>
 
-                <div id="canvas_panel">
-                    <canvas id="wheelcanvas" width="500" height="500"></canvas>
+                <div id="information_panel" class="card">
+                    <div class="panel-header">
+                        <h2>Choices</h2>
+                        <div id="action_panel" class="hidden">
+                            <button id="reset_btn" class="btn btn-small btn-ghost" title="Remove all choices and clear the wheel">Reset All</button>
+                        </div>
+                    </div>
+                    <p id="choices_empty_hint" class="hint-text">
+                        Type a choice below and press <strong>Add</strong> or <strong>Enter</strong>. Add at least one to see the wheel.
+                    </p>
+                    <div class="input-group">
+                        <input type="text" id="name" placeholder="Add a choice...">
+                        <button id="add_btn" class="btn btn-primary btn-small">Add</button>
+                    </div>
+                    <div id="choices"></div>
                 </div>
 
                 <div class="clear"></div>
-                <div id="board_panel" class="hidden">
-                    <h1>Result Board</h1>
+                <div id="settings_panel" class="card">
+                    <div class="panel-header">
+                        <h2>Settings</h2>
+                    </div>
+                    <div class="toggle-row" title="When on, each choice can only be picked once and is removed from the wheel. When off, choices can repeat.">
+                        <label class="toggle-label" for="unique_toggle">Unique results only</label>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="unique_toggle" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    <p class="hint-text" id="unique_hint" style="margin:4px 0 0;text-align:left">
+                        Each choice can only be picked once. Drawn choices are removed from the wheel.
+                    </p>
+                </div>
+
+                <div class="clear"></div>
+                <div id="board_panel" class="card hidden">
+                    <div class="panel-header">
+                        <h2>Results</h2>
+                        <div id="action_board" class="hidden">
+                            <button id="reset_board_btn" class="btn btn-small btn-ghost" title="Clear all results so you can spin again">Reset Board</button>
+                        </div>
+                    </div>
                     <div id="full_board" class="hidden">
-                        All choices has been drawn, roullete cannot be spinned anymore
+                        All choices have been drawn. Reset the board to spin again.
                     </div>
-                    <div id="action_board" class="hidden">
-                        <input type="button" value="Reset Board" onclick="reset_board();" class="btn_option btn_reset" />
-                    </div>
-                    <div class="clear"></div>
-                    <div id="boards" class="mt20"></div>
+                    <div id="boards"></div>
                 </div>
             </div>
-            <div class="clear"></div>
-
-            <script type="text/javascript" src="assets/jquery-1.9.0.js"></script>
-            <script type="text/javascript" src="assets/hammer.js"></script>
-            <script type="text/javascript" src="assets/jquery.specialevent.hammer.js"></script>
-            <script type="text/javascript" src="assets/main.js"></script>
         </div>
+
+        <script src="assets/main.js"></script>
     </body>
 </html>
