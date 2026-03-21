@@ -725,7 +725,7 @@ button {
     animation: slideIn 0.2s ease;
 }
 
-.roullete_choice {
+.roulette_choice {
     flex: 1;
     padding: 10px 14px;
     border-radius: 10px;
@@ -744,7 +744,7 @@ button {
     pointer-events: none;
 }
 
-.choice-drawn .roullete_choice::after {
+.choice-drawn .roulette_choice::after {
     content: ' \2714';
     margin-left: 6px;
     font-size: 12px;
@@ -829,14 +829,18 @@ button {
 /* ===== Responsive ===== */
 
 @media (min-width: 768px) {
-    #canvas_panel {
-        width: 520px;
-        float: left;
+    #roulette_page {
+        display: grid;
+        grid-template-columns: 520px 1fr;
+        gap: 24px;
     }
 
-    #information_panel {
-        width: 380px;
-        float: right;
+    #roulette_page > .clear {
+        display: none;
+    }
+
+    #canvas_panel {
+        grid-row: 1 / -1;
     }
 }
 
@@ -872,4 +876,30 @@ button {
         height: 36px;
         font-size: 18px;
     }
+}
+
+/* ===== Toast ===== */
+
+#toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: var(--bg-card);
+    color: var(--text-primary);
+    border: 1px solid var(--border-card);
+    padding: 12px 24px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 500;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    z-index: 100;
+}
+
+#toast.toast-visible {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
 }
