@@ -515,6 +515,10 @@ button {
     display: none;
 }
 
+#roulette_page.active {
+    display: block;
+}
+
 /* Canvas */
 #canvas_panel {
     text-align: center;
@@ -829,7 +833,7 @@ button {
 /* ===== Responsive ===== */
 
 @media (min-width: 768px) {
-    #roulette_page {
+    #roulette_page.active {
         display: grid;
         grid-template-columns: 520px 1fr;
         gap: 24px;

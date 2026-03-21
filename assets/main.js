@@ -214,7 +214,7 @@ function selectCategory(name) {
   uniqueToggleEl.checked = savedUnique !== "false";
 
   pageCategoryEl.style.display = "none";
-  pageRouletteEl.style.display = "block";
+  pageRouletteEl.classList.add("active");
   nameInputEl.focus();
 
   updateArc();
